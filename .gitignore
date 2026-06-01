@@ -1,0 +1,69 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+build/
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Arquivos temporários
+tmp/
+temp/
+.cache/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# JetBrains (IntelliJ, WebStorm, PhpStorm)
+.idea/
+
+# Arquivos TypeScript
+*.tsbuildinfo
+
+# Banco SQLite (caso use localmente)
+*.sqlite
+*.sqlite3
+*.db
+
+# Testes
+.nyc_output/
+
+# Docker
+docker-data/
+docker-volumes/
+
+# Prisma (se usar)
+prisma/dev.db
+prisma/dev.db-journal
+
+# Turborepo (se usar)
+.turbo/
+
+# Cache do npm
+.npm/
+
+# Arquivos de ambiente do Docker Compose
+.env.docker

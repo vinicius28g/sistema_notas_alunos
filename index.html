@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Sistema de Notas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .form-stack { display: flex; flex-direction: column; gap: 1.1rem; }
+    .divider { display: flex; align-items: center; gap: .75rem; margin: .5rem 0; }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .divider span { color: var(--text-muted); font-size: .82rem; }
+    .demo-hint {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .85rem 1rem;
+      font-size: .82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .demo-hint strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card animate-up">
+      <!-- Logo -->
+      <div class="auth-logo">
+        <div class="logo-icon">🎓</div>
+        <h1>Sistema de Notas</h1>
+        <p class="text-muted">Acesso à plataforma acadêmica</p>
+      </div>
+
+      <!-- Card login -->
+      <div class="card">
+        <div id="alerta-login"></div>
+
+        <div class="form-stack">
+          <div class="form-group">
+            <label for="nome">Nome de usuário</label>
+            <input type="text" id="nome" placeholder="Seu nome completo" autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" placeholder="Sua senha" autocomplete="current-password">
+          </div>
+
+          <button class="btn btn-primary btn-full" id="btn-login">
+            Entrar
+          </button>
+        </div>
+
+        <div class="divider mt-2"><span>ou</span></div>
+
+        <a href="cadastro.html" class="btn btn-secondary btn-full">
+          Criar nova conta
+        </a>
+      </div>
+
+      <!-- Credenciais de exemplo -->
+      <div class="demo-hint mt-2">
+        <strong>Contas de exemplo:</strong><br>
+        👩‍🏫 <strong>Professora Maria</strong> / <code>prof123</code><br>
+        👨‍🎓 <strong>João Silva</strong> / <code>aluno123</code><br>
+        👩‍🎓 <strong>Ana Souza</strong> / <code>ana123</code>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Se já autenticado, redireciona direto
+    (async () => {
+      const { data } = await apiRequest('/api/sessao');
+      if (data.autenticado) {
+        window.location.href = data.tipo_perfil === 'Professor' ? 'professor.html' : 'aluno.html';
+      }
+    })();
+
+    const btnLogin = document.getElementById('btn-login');
+    const alertaEl = document.getElementById('alerta-login');
+
+    async function fazerLogin() {
+      const nome  = document.getElementById('nome').value.trim();
+      const senha = document.getElementById('senha').value;
+
+      if (!nome || !senha) {
+        exibirAlerta(alertaEl, 'Preencha todos os campos.', 'error');
+        return;
+      }
+
+      btnLogin.disabled = true;
+      btnLogin.innerHTML = '<span class="spinner"></span> Entrando…';
+
+      const { ok, data } = await apiRequest('/api/login', 'POST', { nome, senha });
+
+      if (ok) {
+        exibirAlerta(alertaEl, `Bem-vindo(a), ${data.nome}!`, 'success', 0);
+        setTimeout(() => {
+          window.location.href = data.tipo_perfil === 'Professor' ? 'professor.html' : 'aluno.html';
+        }, 600);
+      } else {
+        exibirAlerta(alertaEl, data.erro || 'Erro ao fazer login.', 'error');
+        btnLogin.disabled = false;
+        btnLogin.textContent = 'Entrar';
+      }
+    }
+
+    btnLogin.addEventListener('click', fazerLogin);
+
+    // Enter nos campos
+    ['nome', 'senha'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') fazerLogin();
+      });
+    });
+  </script>
+</body>
+</html>

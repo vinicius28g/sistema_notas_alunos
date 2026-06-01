@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Professor — Sistema de Notas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+    .form-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: .75rem;
+      align-items: end;
+    }
+    @media (max-width: 600px) { .form-inline { grid-template-columns: 1fr 1fr; } }
+    .filter-row {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .filter-row select, .filter-row input {
+      width: auto;
+      flex: 1;
+      min-width: 120px;
+      max-width: 220px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <div class="brand-icon">🎓</div>
+        Sistema de Notas
+      </div>
+      <div class="navbar-user">
+        <span class="text-muted" id="navbar-nome"></span>
+        <span class="badge-perfil badge-professor">Professor</span>
+        <button class="btn btn-secondary btn-sm" onclick="fazerLogout()">Sair</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <!-- Header -->
+      <div class="page-header animate-up">
+        <h1 id="boas-vindas">Carregando…</h1>
+        <p class="text-muted">Gerencie as notas dos seus alunos</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row animate-up" id="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--accent-lt)">👥</div>
+          <div class="stat-info">
+            <div class="value" id="stat-alunos">—</div>
+            <div class="label">Alunos</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--success-lt)">📋</div>
+          <div class="stat-info">
+            <div class="value" id="stat-notas">—</div>
+            <div class="label">Notas lançadas</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--warn-lt)">📊</div>
+          <div class="stat-info">
+            <div class="value" id="stat-media">—</div>
+            <div class="label">Média geral</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="alerta-prof" class="mt-2"></div>
+
+      <div class="grid-2 animate-up">
+        <!-- Card lançar nota -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">✏️ Lançar / Atualizar Nota</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div class="form-group">
+              <label for="sel-aluno">Aluno</label>
+              <select id="sel-aluno">
+                <option value="">Selecione o aluno…</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inp-disciplina">Disciplina</label>
+              <input type="text" id="inp-disciplina" placeholder="Ex: Matemática, Português…" list="disciplinas-list">
+              <datalist id="disciplinas-list">
+                <option value="Matemática">
+                <option value="Português">
+                <option value="História">
+                <option value="Ciências">
+                <option value="Geografia">
+                <option value="Inglês">
+                <option value="Física">
+                <option value="Química">
+                <option value="Biologia">
+                <option value="Educação Física">
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="inp-nota">Nota (0 a 10)</label>
+              <input type="number" id="inp-nota" min="0" max="10" step="0.1" placeholder="Ex: 8.5">
+            </div>
+            <button class="btn btn-primary" id="btn-lancar">
+              Lançar Nota
+            </button>
+          </div>
+        </div>
+
+        <!-- Card lista de alunos -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">👥 Alunos Cadastrados</span>
+          </div>
+          <div id="lista-alunos">
+            <div class="empty-state">
+              <div class="spinner spinner-dark"></div>
+              <p class="mt-1">Carregando…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela de notas -->
+      <div class="card mt-3 animate-up">
+        <div class="card-header">
+          <span class="card-title">📋 Notas Cadastradas</span>
+          <div class="filter-row">
+            <input type="text" id="filtro-aluno" placeholder="Filtrar por aluno…">
+            <input type="text" id="filtro-disciplina" placeholder="Filtrar por disciplina…">
+          </div>
+        </div>
+        <div id="tabela-notas">
+          <div class="empty-state">
+            <div class="spinner spinner-dark"></div>
+            <p class="mt-1">Carregando…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/professor.js"></script>
+</body>
+</html>

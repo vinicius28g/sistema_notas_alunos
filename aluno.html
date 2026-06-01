@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Aluno — Sistema de Notas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .notas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .nota-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .nota-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .nota-card .disciplina-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .nota-card .nota-valor {
+      font-size: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .nota-card .nota-status {
+      font-size: .8rem;
+      font-weight: 500;
+    }
+    .nota-aprovado  { color: var(--success); }
+    .nota-recuper   { color: var(--warn); }
+    .nota-reprovado { color: var(--danger); }
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: .25rem;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width .6s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-brand">
+        <div class="brand-icon">🎓</div>
+        Sistema de Notas
+      </div>
+      <div class="navbar-user">
+        <span class="text-muted" id="navbar-nome"></span>
+        <span class="badge-perfil badge-aluno">Aluno</span>
+        <button class="btn btn-secondary btn-sm" onclick="fazerLogout()">Sair</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <!-- Header -->
+      <div class="page-header animate-up">
+        <h1 id="boas-vindas">Carregando…</h1>
+        <p class="text-muted">Acompanhe seu desempenho acadêmico</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row animate-up">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--accent-lt)">📚</div>
+          <div class="stat-info">
+            <div class="value" id="stat-disciplinas">—</div>
+            <div class="label">Disciplinas</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--success-lt)">📊</div>
+          <div class="stat-info">
+            <div class="value" id="stat-media">—</div>
+            <div class="label">Média geral</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--warn-lt)">✅</div>
+          <div class="stat-info">
+            <div class="value" id="stat-aprovadas">—</div>
+            <div class="label">Aprovado em</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notas -->
+      <div class="card animate-up">
+        <div class="card-header">
+          <span class="card-title">📋 Minhas Notas</span>
+        </div>
+        <div id="area-notas">
+          <div class="empty-state">
+            <div class="spinner spinner-dark"></div>
+            <p class="mt-1">Carregando notas…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela detalhada -->
+      <div class="card mt-3 animate-up" id="card-tabela" style="display:none">
+        <div class="card-header">
+          <span class="card-title">📄 Detalhes por Disciplina</span>
+        </div>
+        <div id="tabela-notas"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/aluno.js"></script>
+</body>
+</html>
